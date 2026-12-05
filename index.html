@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Easy — คู่มือใช้ AI ทำงานจริง ภาษาไทย ทีละขั้น | งานง่ายด้วย AI</title>
+<meta name="description" content="e-book ชุด AI Easy คู่มือพาทำภาษาไทย พร้อม Workshop ทีละขั้น เขียนโดย ดร.อมฤทธิ์ จันทนลาช อาจารย์สาขาคอมพิวเตอร์ธุรกิจ เลือกได้ 8 เล่ม เริ่ม 89 บาท">
+<meta property="og:title" content="AI Easy — คู่มือใช้ AI ทำงานจริง ภาษาไทย ทีละขั้น">
+<meta property="og:description" content="8 เล่ม 8 เรื่องงาน พร้อม Workshop ทำตามได้ทันที เริ่มต้น 89 บาท ชำระผ่าน PromptPay">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1733'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23FF6B2C'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="tracking.js"></script>
+<style>
+:root{--navy:#0E1733;--navy2:#152150;--line:#2A3A6E;--ink:#1A2036;--muted:#5B6383;--orange:#FF6B2C;--orange2:#E55A1C;--cyan:#22B8DE;--yellow:#FFB627;--green:#14866D;--bg:#F6F7FB;--card:#fff;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'IBM Plex Sans Thai',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
+h1,h2,h3,h4{font-family:Kanit,sans-serif;line-height:1.2;margin:0 0 .5em}
+a{color:#0B6F8A}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:Kanit,sans-serif;font-weight:600;font-size:18px;border:0;border-radius:999px;padding:14px 28px;cursor:pointer;text-decoration:none;transition:.15s}
+.btn-primary{background:var(--orange);color:#fff}.btn-primary:hover{background:var(--orange2)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid #5F7AC0}.btn-ghost:hover{background:#ffffff14}
+.btn-line{background:#06C755;color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(14,23,51,.96);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:Kanit,sans-serif;font-weight:700;font-size:22px}
+.logo b{color:var(--orange)}
+.logo small{font-family:'IBM Plex Sans Thai';font-weight:500;font-size:13px;color:#AEB9DA;border-left:1px solid #3D5191;padding-left:10px}
+nav .links{display:flex;gap:22px;align-items:center}
+nav .links a{color:#DDE5FF;text-decoration:none;font-size:15px}
+nav .links .btn{padding:9px 18px;font-size:16px}
+@media(max-width:820px){nav .links a:not(.btn){display:none}.logo small{display:none}}
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:64px 0 72px}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:40px 40px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,60px);font-weight:800;letter-spacing:-.5px}
+.hero h1 span{color:var(--orange)}
+.hero p.lead{font-size:20px;color:#E3E8F7;max-width:540px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px}
+.hero .facts{display:flex;gap:10px;flex-wrap:wrap}
+.hero .facts div{border:1.5px solid #3D5191;background:var(--navy2);border-radius:14px;padding:8px 14px;text-align:center;min-width:92px}
+.hero .facts b{display:block;font-family:Kanit,sans-serif;font-size:24px;color:var(--yellow)}
+.hero .facts span{font-size:13px;color:#CBD4EF}
+.fan{position:relative;height:440px}
+.fan img{position:absolute;width:56%;border-radius:10px;box-shadow:0 18px 50px #0008;transition:.3s}
+.fan img:nth-child(1){left:2%;top:40px;transform:rotate(-9deg)}
+.fan img:nth-child(2){left:22%;top:12px;transform:rotate(-2deg);z-index:2}
+.fan img:nth-child(3){left:43%;top:36px;transform:rotate(7deg);z-index:1}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.fan{height:330px;max-width:480px}}
+/* sections */
+section{padding:72px 0}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 40px}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px)}
+.sec-head p{color:var(--muted);font-size:18px;margin:0}
+.eyebrow{font-family:Kanit,sans-serif;font-weight:600;color:var(--orange);letter-spacing:1px;font-size:14px;text-transform:uppercase;margin-bottom:8px;display:block}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pain{background:var(--card);border-radius:var(--r);padding:24px;border:1px solid #E5E8F2}
+.pain .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;margin-bottom:12px}
+.pain h3{font-size:20px}
+.pain p{margin:0;color:var(--muted);font-size:16px}
+@media(max-width:820px){.pains{grid-template-columns:1fr}}
+/* books */
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:1000px){.books{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.books{grid-template-columns:repeat(2,1fr);gap:14px}}
+.book{background:var(--card);border-radius:var(--r);overflow:hidden;border:2px solid #E5E8F2;display:flex;flex-direction:column;transition:.15s}
+.book.sel{border-color:var(--orange);box-shadow:0 8px 24px #ff6b2c33}
+.book .cv{position:relative;cursor:zoom-in;background:var(--navy)}
+.book .cv .chk{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--orange);display:none;place-items:center;font-weight:800;font-size:18px;box-shadow:0 2px 8px #0005}
+.book.sel .cv .chk{display:grid}
+.book .bd{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.book h3{font-size:17px;margin:0}
+.book p{font-size:14px;color:var(--muted);margin:0;flex:1}
+.book .row{display:flex;gap:8px}
+.book .row .btn{flex:1;font-size:15px;padding:9px 10px}
+.btn-sel{background:#FFF0E8;color:var(--orange2)}
+.book.sel .btn-sel{background:var(--orange);color:#fff}
+.btn-prev{background:#EEF2FB;color:var(--navy)}
+@media(max-width:480px){.book .row{flex-direction:column}}
+/* pricing */
+.price-box{background:var(--navy);color:#fff;border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.price-box h2{color:#fff}
+.tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tier{background:var(--navy2);border:1.5px solid #3D5191;border-radius:14px;padding:14px 16px}
+.tier b{font-family:Kanit,sans-serif;font-size:28px;color:var(--yellow)}
+.tier s{color:#8A98C6;margin-left:6px;font-size:15px}
+.tier div{font-size:15px;color:#CBD4EF}
+.tier.hot{border-color:var(--orange);background:#2A1C1A}
+@media(max-width:820px){.price-box{grid-template-columns:1fr;padding:24px}}
+/* author */
+.author{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;background:var(--card);border-radius:24px;padding:32px;border:1px solid #E5E8F2}
+.avatar{width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--yellow));display:grid;place-items:center;color:#fff;font-family:Kanit,sans-serif;font-weight:800;font-size:72px}
+@media(max-width:720px){.author{grid-template-columns:1fr;text-align:center}.avatar{margin:0 auto;width:140px;height:140px;font-size:52px}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:var(--card);border-radius:var(--r);padding:22px;border:1px solid #E5E8F2;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:32px;height:32px;border-radius:50%;background:var(--cyan);color:#fff;font-family:Kanit,sans-serif;font-weight:700;display:grid;place-items:center}
+.step h4{font-size:18px;margin-top:8px}
+.step p{margin:0;font-size:15px;color:var(--muted)}
+@media(max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+/* checkout */
+#checkout{background:#EAF7FB}
+.co{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:start}
+@media(max-width:900px){.co{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:20px;padding:26px;border:1px solid #D9E6EE}
+.panel h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.panel h3 i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.cart-list{list-style:none;padding:0;margin:0 0 12px}
+.cart-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #DDE3EE;font-size:15px}
+.cart-list li button{border:0;background:none;color:#C2410C;cursor:pointer;font-size:14px}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-family:Kanit,sans-serif;font-size:20px;margin-top:8px}
+.total b{font-size:36px;color:var(--orange)}
+.save{color:var(--green);font-size:15px;text-align:right}
+.empty{color:var(--muted);font-size:15px;padding:10px 0}
+.qr-wrap{text-align:center;margin-top:16px;padding:16px;border-radius:16px;background:#F7FAFD;border:1px solid #E1E8F2}
+.qr-head{background:#113566;color:#fff;border-radius:10px 10px 0 0;padding:8px;font-family:Kanit,sans-serif;font-weight:600;letter-spacing:.5px;max-width:280px;margin:0 auto}
+#qr{background:#fff;padding:14px;max-width:280px;margin:0 auto;border:2px solid #113566;border-top:0;border-radius:0 0 10px 10px}
+#qr img,#qr svg{width:100%;height:auto}
+.qr-meta{font-size:15px;margin-top:10px}
+.qr-meta b{font-family:Kanit,sans-serif;font-size:22px;color:var(--orange)}
+.hint{font-size:14px;color:var(--muted)}
+form label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+form input[type=text],form input[type=email],form input[type=tel],form textarea{width:100%;padding:12px 14px;border:1.5px solid #CCD5E3;border-radius:12px;font:inherit;font-size:16px;background:#fff}
+form input:focus,form textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px #22b8de33}
+.drop{border:2px dashed #9FB3CF;border-radius:14px;padding:18px;text-align:center;cursor:pointer;background:#FAFCFF;position:relative}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop img{max-height:220px;margin:10px auto 0;border-radius:8px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:16px;font-weight:400}
+.consent input{margin-top:5px;width:18px;height:18px;flex:none}
+.hp{position:absolute;left:-9999px}
+.err{background:#FEF2F2;color:#B91C1C;border-radius:10px;padding:10px 14px;font-size:15px;margin-top:12px;display:none}
+.submit{width:100%;margin-top:18px}
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:#fff;border-radius:14px;padding:16px 20px;margin-bottom:10px;border:1px solid #E5E8F2}
+.faq summary{font-family:Kanit,sans-serif;font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary:after{content:"+";color:var(--orange);font-size:24px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--muted)}
+footer{background:var(--navy);color:#AEB9DA;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#DDE5FF}
+/* sticky cart bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #DDE3EE;box-shadow:0 -6px 20px #0e173322;transform:translateY(110%);transition:.25s}
+.bar.show{transform:none}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.bar b{font-family:Kanit,sans-serif;font-size:22px;color:var(--orange)}
+.bar .btn{padding:10px 22px;font-size:16px}
+/* modal */
+.modal{position:fixed;inset:0;background:#0b1230e6;z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:20px;max-width:960px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.modal .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.modal .top h3{margin:0;font-size:22px}
+.modal .x{border:0;background:#EEF2FB;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pages img{border-radius:8px;border:1px solid #E1E5EE;cursor:zoom-in}
+@media(max-width:640px){.pages{grid-template-columns:1fr 1fr}}
+.zoom{position:fixed;inset:0;z-index:120;background:#000d;display:none;align-items:center;justify-content:center;padding:10px;cursor:zoom-out}
+.zoom.open{display:flex}
+.zoom img{max-height:96vh;max-width:96vw;border-radius:6px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">AI <b>Easy</b><small>งานง่ายด้วย AI</small></a>
+    <div class="links">
+      <a href="#books">หนังสือ</a><a href="#price">ราคา</a><a href="#author">ผู้เขียน</a><a href="#faq">คำถามที่พบบ่อย</a>
+      <a class="btn btn-primary" href="#checkout">สั่งซื้อ</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag" style="background:var(--orange);color:var(--navy)">e-book ภาษาไทย · พาทำทีละขั้น</span>
+      <h1 style="margin-top:16px">ให้ AI ช่วย <span>ทำงานจริง</span><br>ไม่ใช่แค่ถาม–ตอบ</h1>
+      <p class="lead">คู่มือชุด AI Easy 8 เล่ม 8 เรื่องงาน แต่ละเล่มมี 10 บทเรียนและ 10 Workshop ที่ทำตามได้ทันที เขียนโดยอาจารย์สาขาคอมพิวเตอร์ธุรกิจ อ่านเข้าใจง่ายแม้ไม่เคยเขียนโค้ด</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#books">เลือกเล่มที่ใช่ เริ่ม 89 บาท</a>
+        <a class="btn btn-ghost" href="#books" onclick="openPreview('b1');return false">ดูตัวอย่างฟรี</a>
+      </div>
+      <div class="facts">
+        <div><b>8</b><span>เล่มให้เลือก</span></div>
+        <div><b>80</b><span>Workshop รวม</span></div>
+        <div><b>PDF</b><span>อ่านได้ทุกจอ</span></div>
+        <div><b>89฿</b><span>เล่มแรก</span></div>
+      </div>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <img src="img/b2-cover.webp" alt="">
+      <img src="img/b1-cover.webp" alt="">
+      <img src="img/b8-cover.webp" alt="">
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">ปัญหาที่หลายคนเจอ</span>
+      <h2>ใช้ AI แล้ว แต่งานยังไม่ลดลง?</h2>
+      <p>ส่วนใหญ่ไม่ใช่เพราะ AI ไม่เก่ง แต่เพราะยังไม่รู้ว่าจะ "มอบงาน" ให้ AI อย่างไรให้ได้ผลลัพธ์ที่ใช้ได้จริง</p>
+    </div>
+    <div class="pains">
+      <div class="pain"><div class="ic" style="background:#FFF4DD">🎓</div><h3>ครู อาจารย์ บุคลากรการศึกษา</h3><p>แผนการสอน ข้อสอบ สื่อ และรายงานประกันคุณภาพ ใช้เวลาหลายชั่วโมงทุกสัปดาห์</p></div>
+      <div class="pain"><div class="ic" style="background:#E6F6FB">💼</div><h3>พนักงานออฟฟิศ</h3><p>สรุปประชุม เขียนอีเมล ทำรายงาน Excel ซ้ำ ๆ จนไม่มีเวลาคิดงานที่สำคัญกว่า</p></div>
+      <div class="pain"><div class="ic" style="background:#E6F5EF">🛒</div><h3>เจ้าของ SME และร้านออนไลน์</h3><p>คนน้อยงานเยอะ ทั้งโพสต์ ตอบแชต ทำเอกสาร และดูยอดขาย ต้องทำเองทุกอย่าง</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="books" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">เลือกได้หลายเล่ม</span>
+      <h2>หนังสือในชุด AI Easy</h2>
+      <p>กด "เลือกเล่มนี้" ได้มากกว่า 1 เล่ม ยิ่งเลือกหลายเล่ม ราคาต่อเล่มยิ่งถูกลง · กดที่ปกเพื่อดูตัวอย่างหน้าจริง</p>
+    </div>
+    <div class="books" id="bookGrid"></div>
+  </div>
+</section>
+
+<section id="price" style="padding-top:20px">
+  <div class="wrap">
+    <div class="price-box">
+      <div>
+        <span class="eyebrow">ราคา</span>
+        <h2>เล่มแรก 89 บาท<br>เล่มถัดไปเล่มละ 80 บาท</h2>
+        <p style="color:#CBD4EF;margin:0">ราคาปกติเล่มละ 99 บาท ชำระครั้งเดียวผ่าน PromptPay ได้ไฟล์ PDF ทางอีเมล เก็บไว้อ่านได้ตลอด</p>
+      </div>
+      <div class="tiers" id="tiers"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">ในแต่ละเล่มมีอะไร</span>
+      <h2>อ่านจบแล้วลงมือทำได้เลย</h2>
+    </div>
+    <div class="pains">
+      <div class="pain"><div class="ic" style="background:#FFF0E8">🧭</div><h3>10 บทเรียน ทีละขั้น</h3><p>อธิบายด้วยภาษาง่าย มีภาพหน้าจอและตัวอย่างจากงานจริง ไม่ต้องมีพื้นฐานเทคนิค</p></div>
+      <div class="pain"><div class="ic" style="background:#E6F6FB">🛠️</div><h3>10 Workshop พาทำ</h3><p>ทุกบทจบด้วย Workshop 20–45 นาที ทำตามแล้วได้ชิ้นงานใช้ได้จริงทันที</p></div>
+      <div class="pain"><div class="ic" style="background:#FFF4DD">📋</div><h3>คำสั่งพร้อมใช้</h3><p>คลังคำสั่ง (prompt) คัดลอกไปใช้ได้เลย พร้อมภาคผนวกปัญหาที่พบบ่อยและวิธีแก้</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="author" style="padding-top:10px">
+  <div class="wrap">
+    <div class="author">
+      <div class="avatar">อ</div>
+      <div>
+        <span class="eyebrow">ผู้เขียน</span>
+        <h2 style="font-size:30px">ดร.อมฤทธิ์ จันทนลาช</h2>
+        <p style="margin:0 0 10px">อาจารย์สาขาวิชาคอมพิวเตอร์ธุรกิจ คณะบริหารศาสตร์ มหาวิทยาลัยเฉลิมกาญจนา สอนและทำวิจัยด้านการนำเทคโนโลยีดิจิทัลมาใช้ในองค์กรและธุรกิจขนาดเล็ก</p>
+        <p style="margin:0;color:var(--muted)">หนังสือชุดนี้เขียนจากการใช้ AI ในงานสอน งานวิจัย และงานเอกสารจริงทุกวัน จึงเน้นวิธีที่ทำซ้ำได้ ใช้เครื่องมือที่หาได้ทั่วไป และระวังเรื่องความถูกต้องและข้อมูลส่วนบุคคล</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">สั่งซื้อง่าย 4 ขั้นตอน</span><h2>ได้รับไฟล์ทางอีเมล</h2></div>
+    <div class="steps">
+      <div class="step"><h4>เลือกเล่ม</h4><p>เลือกได้ 1 เล่มหรือหลายเล่ม ระบบคำนวณราคาให้อัตโนมัติ</p></div>
+      <div class="step"><h4>สแกนจ่าย PromptPay</h4><p>QR ใส่ยอดเงินให้แล้ว สแกนด้วยแอปธนาคารใดก็ได้</p></div>
+      <div class="step"><h4>แนบสลิป</h4><p>กรอกชื่อ อีเมล และแนบรูปสลิปในหน้านี้</p></div>
+      <div class="step"><h4>รับไฟล์ทางอีเมล</h4><p>ตรวจสลิปแล้วส่งไฟล์ PDF ให้ภายใน 24 ชั่วโมง</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="checkout">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">ชำระเงิน</span><h2>สั่งซื้อ e-book</h2><p>ตรวจรายการ สแกนจ่าย แล้วแนบสลิปด้านล่าง</p></div>
+    <div class="co">
+      <div class="panel">
+        <h3><i>1</i> รายการและการชำระเงิน</h3>
+        <ul class="cart-list" id="cartList"></ul>
+        <div class="empty" id="cartEmpty">ยังไม่ได้เลือกเล่ม — <a href="#books">เลือกหนังสือ</a></div>
+        <div class="total"><span>ยอดชำระ</span><b id="totalAmt">0 บาท</b></div>
+        <div class="save" id="saveTxt"></div>
+        <div class="qr-wrap" id="qrWrap" style="display:none">
+          <div class="qr-head">THAI QR PAYMENT · PromptPay</div>
+          <div id="qr"></div>
+          <div class="qr-meta">สแกนจ่าย <b id="qrAmt"></b><br>ชื่อบัญชี: <span id="ppName"></span><br>PromptPay: <span id="ppId"></span></div>
+          <p class="hint">เปิดแอปธนาคาร → สแกน QR → ตรวจยอดและชื่อบัญชีก่อนกดยืนยัน<br>บนมือถือ: กดค้างที่ QR เพื่อบันทึกรูป แล้วเลือก "สแกนจากรูปภาพ" ในแอปธนาคาร</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3><i>2</i> แจ้งชำระเงิน</h3>
+        <form id="orderForm" novalidate>
+          <label for="fName">ชื่อ–นามสกุล</label>
+          <input id="fName" type="text" autocomplete="name" required maxlength="100">
+          <label for="fEmail">อีเมลสำหรับรับไฟล์</label>
+          <input id="fEmail" type="email" autocomplete="email" required maxlength="120" placeholder="name@example.com">
+          <label for="fEmail2">ยืนยันอีเมลอีกครั้ง</label>
+          <input id="fEmail2" type="email" autocomplete="off" required maxlength="120">
+          <label for="fPhone">เบอร์โทร (ไม่บังคับ — ใช้ติดต่อกลับเมื่อมีปัญหา)</label>
+          <input id="fPhone" type="tel" autocomplete="tel" maxlength="20">
+          <label>รูปสลิปการโอน</label>
+          <div class="drop" id="drop">
+            <input id="fSlip" type="file" accept="image/*">
+            <div id="dropTxt">📎 แตะเพื่อเลือกรูปสลิป (jpg / png)</div>
+            <img id="slipPrev" alt="" style="display:none">
+          </div>
+          <input class="hp" id="fWeb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="consent"><input id="fConsent" type="checkbox"> <span>ยินยอมให้เก็บชื่อ อีเมล เบอร์โทร และรูปสลิป เพื่อตรวจสอบการชำระเงินและจัดส่ง e-book ตาม<a href="privacy.html" target="_blank">นโยบายความเป็นส่วนตัว</a></span></label>
+          <div class="err" id="err"></div>
+          <button class="btn btn-primary submit" id="submitBtn" type="submit">ยืนยันการสั่งซื้อ</button>
+          <p class="hint" style="text-align:center;margin-top:10px">หลังตรวจสลิปแล้ว ไฟล์จะส่งไปที่อีเมลของคุณภายใน 24 ชั่วโมง (โปรดตรวจโฟลเดอร์สแปมด้วย)</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">FAQ</span><h2>คำถามที่พบบ่อย</h2></div>
+    <div class="faq">
+      <details><summary>ได้รับไฟล์อย่างไร และนานแค่ไหน</summary><p>หลังแจ้งชำระเงิน ทีมงานตรวจสลิปกับบัญชีธนาคาร แล้วระบบส่งไฟล์ PDF ไปที่อีเมลที่กรอกไว้ โดยปกติภายใน 24 ชั่วโมง ถ้าไม่พบ ให้ตรวจโฟลเดอร์สแปม หรือโปรโมชัน</p></details>
+      <details><summary>อ่านบนมือถือได้ไหม</summary><p>ได้ ไฟล์เป็น PDF ขนาดหน้า A4 เปิดได้ในมือถือ แท็บเล็ต และคอมพิวเตอร์ ใช้แอปอ่าน PDF ทั่วไปหรือเปิดผ่าน Google Drive</p></details>
+      <details><summary>ต้องมีพื้นฐานเขียนโค้ดหรือไม่</summary><p>ไม่ต้อง ทุกเล่มเขียนสำหรับคนทั่วไป อธิบายทีละขั้นพร้อม Workshop ให้ลองทำตาม</p></details>
+      <details><summary>ต้องสมัคร AI แบบเสียเงินไหม</summary><p>หลาย Workshop ทำได้ด้วยแพ็กเกจฟรีของเครื่องมือ AI แต่บางฟีเจอร์ (เช่น Claude Cowork หรือ Claude Code) ต้องใช้แพ็กเกจที่ผู้ให้บริการกำหนด ในหนังสือระบุไว้ชัดเจนในแต่ละบท ทั้งนี้ราคาและเงื่อนไขของผู้ให้บริการอาจเปลี่ยนแปลงได้</p></details>
+      <details><summary>ซื้อหลายเล่มคิดราคาอย่างไร</summary><p>เล่มแรก 89 บาท เล่มถัดไปเล่มละ 80 บาท เช่น 2 เล่ม 169 บาท, 3 เล่ม 249 บาท, ครบ 8 เล่ม 649 บาท</p></details>
+      <details><summary>โอนแล้วแต่แนบสลิปไม่สำเร็จ ทำอย่างไร</summary><p>ลองใหม่อีกครั้งด้วยรูปสลิปที่ชัดเจน ถ้ายังไม่ได้ ให้ทักเพจ "งานง่ายด้วย AI" พร้อมแนบสลิปและอีเมล ทีมงานจะส่งไฟล์ให้ด้วยตนเอง</p></details>
+      <details><summary>นำไฟล์ไปแชร์ต่อได้ไหม</summary><p>ไฟล์สำหรับผู้ซื้อใช้ส่วนตัวเท่านั้น ขอความร่วมมือไม่เผยแพร่ต่อ เพื่อให้ผู้เขียนมีกำลังใจผลิตเล่มต่อไป</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff;font-family:Kanit,sans-serif;font-size:18px">AI Easy</b> · งานง่ายด้วย AI<br>© 2569 ดร.อมฤทธิ์ จันทนลาช สงวนลิขสิทธิ์</div>
+    <div><a href="privacy.html">นโยบายความเป็นส่วนตัว</a> · <a id="fbLink" href="#" target="_blank" rel="noopener">เพจ Facebook</a> <span id="lineWrap">· <a id="lineLink" href="#" target="_blank" rel="noopener">LINE</a></span><br>Claude เป็นเครื่องหมายการค้าของ Anthropic หนังสือนี้ไม่ได้เป็นสื่อทางการของ Anthropic</div>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><div class="wrap"><div><span id="barCount"></span> · <b id="barTotal"></b></div><a class="btn btn-primary" href="#checkout">ไปชำระเงิน</a></div></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box">
+  <div class="top"><h3 id="mTitle"></h3><button class="x" onclick="closePreview()" aria-label="ปิด">×</button></div>
+  <div class="pages" id="mPages"></div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+    <button class="btn btn-primary" id="mSel"></button>
+  </div>
+</div></div>
+<div class="zoom" id="zoom" onclick="this.classList.remove('open')"><img id="zoomImg" alt=""></div>
+
+<script src="qrcode.js"></script>
+<script>
+// ===== ข้อมูลหนังสือ =====
+var BOOKS = [
+  {id:'b1', t:'Claude Cowork ฉบับลงมือทำ', d:'ให้ AI เลิกแค่ "ตอบ" แล้วเริ่ม "ทำงาน" แทนคุณ จัดไฟล์ สร้างรายงาน สไลด์ และงานอัตโนมัติ', tag:'เล่มแรกของชุด'},
+  {id:'b2', t:'AI สำหรับครูอาจารย์', d:'วางแผนการสอน สร้างสื่อ ออกข้อสอบ ให้คะแนน และลดงานเอกสาร ด้วย AI อย่างมืออาชีพ'},
+  {id:'b3', t:'AI ขายของออนไลน์ สำหรับ SME', d:'วางแผนคอนเทนต์ เขียนแคปชัน ตอบแชต ยิงแอดอย่างถูกนโยบาย และวิเคราะห์ยอดขาย'},
+  {id:'b4', t:'Excel + AI ไม่ต้องจำสูตร', d:'ทำความสะอาดข้อมูล เขียนสูตร สรุป ทำกราฟ แดชบอร์ด และรายงาน ด้วยการสั่งงานเป็นภาษาไทย'},
+  {id:'b5', t:'Claude Code สำหรับคนไม่เขียนโค้ด', d:'สร้างหน้าเว็บ สคริปต์จัดไฟล์ เครื่องมือรายงาน และฟอร์มออนไลน์ ด้วยการสั่งงานเป็นภาษาไทย'},
+  {id:'b6', t:'เขียนและขายอีบุ๊กด้วย AI', d:'หาหัวข้อ วางโครง เขียนเป็นเสียงของคุณ ออกแบบปก ตั้งราคา และขายอย่างซื่อตรง'},
+  {id:'b7', t:'AI ช่วยทำวิจัย ฉบับลงมือทำ', d:'ตั้งโจทย์ ทบทวนวรรณกรรม วิเคราะห์ข้อมูล และเขียนบทความวิจัยด้วย AI อย่างถูกจริยธรรม'},
+  {id:'b8', t:'คลังคำสั่ง AI สำหรับคนทำงาน', d:'300 คำสั่งพร้อมใช้ + โบนัส 200 ครอบคลุมอีเมล ประชุม เอกสาร Excel สไลด์ การตลาด และ HR'}
+];
+var C = window.AIEASY, cart = [];
+function price(n){ return n<=0?0:C.PRICE_FIRST+(n-1)*C.PRICE_NEXT; }
+function baht(n){ return n.toLocaleString('th-TH')+' บาท'; }
+function byId(id){ return BOOKS.filter(function(b){return b.id===id})[0]; }
+
+// ===== การ์ดหนังสือ =====
+var grid=document.getElementById('bookGrid');
+BOOKS.forEach(function(b){
+  var el=document.createElement('div'); el.className='book'; el.id='card-'+b.id;
+  el.innerHTML='<div class="cv" onclick="openPreview(\''+b.id+'\')"><img src="img/'+b.id+'-cover.webp" alt="ปก '+b.t+'" loading="lazy" width="520" height="735"><span class="chk">✓</span></div>'+
+    '<div class="bd">'+(b.tag?'<span class="tag" style="background:#FFF0E8;color:#C2410C;align-self:flex-start;font-size:12px">'+b.tag+'</span>':'')+
+    '<h3>'+b.t+'</h3><p>'+b.d+'</p><div class="row"><button class="btn btn-prev" onclick="openPreview(\''+b.id+'\')">ดูตัวอย่าง</button>'+
+    '<button class="btn btn-sel" onclick="toggle(\''+b.id+'\')">เลือกเล่มนี้</button></div></div>';
+  grid.appendChild(el);
+});
+// ตารางราคา
+document.getElementById('tiers').innerHTML=[1,2,3,8].map(function(n){
+  return '<div class="tier'+(n===8?' hot':'')+'"><b>'+price(n)+'฿</b><s>'+(n*C.PRICE_LIST)+'฿</s><div>'+(n===8?'ครบชุด 8 เล่ม':n+' เล่ม')+'</div></div>';
+}).join('');
+
+function toggle(id){
+  var i=cart.indexOf(id);
+  if(i>=0) cart.splice(i,1); else { cart.push(id); track('AddToCart',{content_ids:[id],content_type:'product',value:price(cart.length)-price(cart.length-1),currency:'THB'}); }
+  render();
+}
+function render(){
+  BOOKS.forEach(function(b){
+    var on=cart.indexOf(b.id)>=0, el=document.getElementById('card-'+b.id);
+    el.classList.toggle('sel',on); el.querySelector('.btn-sel').textContent=on?'✓ เลือกแล้ว':'เลือกเล่มนี้';
+  });
+  var n=cart.length, total=price(n);
+  document.getElementById('cartList').innerHTML=cart.map(function(id,k){
+    return '<li><span>'+byId(id).t+'</span><span>'+(k===0?C.PRICE_FIRST:C.PRICE_NEXT)+' ฿ <button type="button" onclick="toggle(\''+id+'\')" aria-label="ลบ">ลบ</button></span></li>';
+  }).join('');
+  document.getElementById('cartEmpty').style.display=n?'none':'block';
+  document.getElementById('totalAmt').textContent=baht(total);
+  document.getElementById('saveTxt').textContent=n?('ประหยัด '+(n*C.PRICE_LIST-total)+' บาท จากราคาปกติ'):'';
+  document.getElementById('bar').classList.toggle('show',n>0);
+  document.getElementById('barCount').textContent=n+' เล่ม';
+  document.getElementById('barTotal').textContent=baht(total);
+  document.getElementById('qrWrap').style.display=n?'block':'none';
+  if(n) drawQR(total);
+  try{ localStorage.setItem('aieasy_cart',JSON.stringify(cart)); }catch(e){}
+}
+
+// ===== PromptPay QR (มาตรฐาน EMVCo ของธนาคารแห่งประเทศไทย) =====
+function tlv(id,v){ return id+('0'+v.length).slice(-2)+v; }
+function crc16(s){ var c=0xFFFF; for(var i=0;i<s.length;i++){ c^=s.charCodeAt(i)<<8; for(var j=0;j<8;j++) c=(c&0x8000)?((c<<1)^0x1021):(c<<1); c&=0xFFFF; } return ('000'+c.toString(16).toUpperCase()).slice(-4); }
+function ppPayload(id,amount){
+  id=String(id).replace(/[^0-9]/g,'');
+  var acc = id.length>=13 ? tlv('02',id) : tlv('01',('0000000000000'+id.replace(/^0/,'66')).slice(-13));
+  var p = tlv('00','01')+tlv('01',amount?'12':'11')+tlv('29',tlv('00','A000000677010111')+acc)+tlv('58','TH')+tlv('53','764')+(amount?tlv('54',amount.toFixed(2)):'')+'6304';
+  return p+crc16(p);
+}
+var lastQR=null;
+function drawQR(total){
+  if(lastQR===total) return; lastQR=total;
+  var q=qrcode(0,'M'); q.addData(ppPayload(C.PROMPTPAY_ID,total)); q.make();
+  document.getElementById('qr').innerHTML=q.createImgTag(6,8,'PromptPay QR '+total+' บาท');
+  document.getElementById('qrAmt').textContent=baht(total);
+}
+document.getElementById('ppName').textContent=C.PROMPTPAY_NAME;
+document.getElementById('ppId').textContent=String(C.PROMPTPAY_ID).replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3');
+
+// ===== ตัวอย่างหน้า =====
+var mBook=null;
+function openPreview(id){
+  var b=byId(id); mBook=id;
+  document.getElementById('mTitle').textContent='ตัวอย่าง: '+b.t;
+  document.getElementById('mPages').innerHTML=['cover','s1','s2','s3','s4','s5'].map(function(s){
+    return '<img src="img/'+id+'-'+s+'.webp" alt="ตัวอย่างหน้า" loading="lazy" onclick="zoomIn(this.src)">';
+  }).join('');
+  syncModalBtn();
+  document.getElementById('modal').classList.add('open');
+  track('ViewContent',{content_ids:[id],content_name:b.t,content_type:'product',value:C.PRICE_FIRST,currency:'THB'});
+}
+function syncModalBtn(){
+  var on=cart.indexOf(mBook)>=0, btn=document.getElementById('mSel');
+  btn.textContent=on?'✓ เลือกแล้ว — ไปชำระเงิน':'เลือกเล่มนี้';
+  btn.onclick=function(){ if(cart.indexOf(mBook)<0){ toggle(mBook); syncModalBtn(); } else { closePreview(); location.hash='checkout'; } };
+}
+function closePreview(){ document.getElementById('modal').classList.remove('open'); }
+function zoomIn(src){ document.getElementById('zoomImg').src=src; document.getElementById('zoom').classList.add('open'); }
+document.getElementById('modal').addEventListener('click',function(e){ if(e.target===this) closePreview(); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closePreview(); document.getElementById('zoom').classList.remove('open'); }});
+
+// ===== สลิป: ย่อรูปก่อนส่ง (ไม่เกิน 1400px) =====
+var slipData=null;
+document.getElementById('fSlip').addEventListener('change',function(){
+  var f=this.files[0]; slipData=null; if(!f) return;
+  if(!/^image\//.test(f.type)){ showErr('กรุณาเลือกไฟล์รูปภาพ'); return; }
+  var r=new FileReader();
+  r.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var s=Math.min(1,1400/Math.max(img.width,img.height)), cv=document.createElement('canvas');
+      cv.width=Math.round(img.width*s); cv.height=Math.round(img.height*s);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      slipData=cv.toDataURL('image/jpeg',0.85);
+      var p=document.getElementById('slipPrev'); p.src=slipData; p.style.display='block';
+      document.getElementById('dropTxt').textContent='✅ แนบสลิปแล้ว (แตะเพื่อเปลี่ยนรูป)';
+    };
+    img.onerror=function(){ showErr('เปิดรูปนี้ไม่ได้ ลองบันทึกสลิปเป็น jpg/png แล้วเลือกใหม่'); };
+    img.src=r.result;
+  };
+  r.readAsDataURL(f);
+});
+
+// ===== ส่งคำสั่งซื้อ =====
+var startedCheckout=false;
+['fName','fEmail'].forEach(function(id){ document.getElementById(id).addEventListener('focus',function(){
+  if(!startedCheckout && cart.length){ startedCheckout=true; track('InitiateCheckout',{content_ids:cart.slice(),num_items:cart.length,value:price(cart.length),currency:'THB'}); }
+});});
+function showErr(m){ var e=document.getElementById('err'); e.textContent=m; e.style.display=m?'block':'none'; }
+document.getElementById('orderForm').addEventListener('submit',function(ev){
+  ev.preventDefault(); showErr('');
+  var name=fName.value.trim(), email=fEmail.value.trim().toLowerCase();
+  if(!cart.length) return showErr('กรุณาเลือกหนังสืออย่างน้อย 1 เล่ม');
+  if(!name) return showErr('กรุณากรอกชื่อ');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showErr('อีเมลไม่ถูกต้อง');
+  if(email!==fEmail2.value.trim().toLowerCase()) return showErr('อีเมลทั้งสองช่องไม่ตรงกัน');
+  if(!slipData) return showErr('กรุณาแนบรูปสลิป');
+  if(!fConsent.checked) return showErr('กรุณาติ๊กยินยอมการเก็บข้อมูลเพื่อจัดส่งสินค้า');
+  if(!C.API_URL) return showErr('ระบบรับคำสั่งซื้อยังไม่เปิดใช้งาน กรุณาทักเพจเพื่อสั่งซื้อ');
+  var btn=document.getElementById('submitBtn'); btn.disabled=true; btn.textContent='กำลังส่งข้อมูล...';
+  fetch(C.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({name:name,email:email,phone:fPhone.value.trim(),books:cart,slip:slipData,consent:true,website:fWeb.value})})
+  .then(function(r){ return r.json(); })
+  .then(function(res){
+    if(!res.ok) throw new Error(res.error||'ส่งไม่สำเร็จ');
+    try{ localStorage.removeItem('aieasy_cart'); }catch(e){}
+    location.href='thanks.html?o='+encodeURIComponent(res.orderId)+'&v='+res.amount+'&n='+res.count+'&ids='+cart.join(',');
+  })
+  .catch(function(e){ showErr(e.message==='Failed to fetch'?'เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่อีกครั้ง':e.message); btn.disabled=false; btn.textContent='ยืนยันการสั่งซื้อ'; });
+});
+
+// ===== เริ่มต้น =====
+(function(){
+  var q=new URLSearchParams(location.search).get('book');
+  try{ cart=JSON.parse(localStorage.getItem('aieasy_cart')||'[]').filter(byId); }catch(e){ cart=[]; }
+  if(q && byId(q) && cart.indexOf(q)<0) cart.push(q);
+  render();
+  if(C.FB_URL) fbLink.href=C.FB_URL; else fbLink.style.display='none';
+  if(C.LINE_URL) lineLink.href=C.LINE_URL; else lineWrap.style.display='none';
+  track('ViewContent',{content_name:'AI Easy landing',content_type:'product_group',currency:'THB',value:C.PRICE_FIRST});
+})();
+</script>
+</body>
+</html>

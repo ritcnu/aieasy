@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ได้รับคำสั่งซื้อแล้ว | AI Easy</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="tracking.js"></script>
+<style>
+body{margin:0;font-family:'IBM Plex Sans Thai',sans-serif;background:#0E1733;color:#1A2036;min-height:100vh;display:grid;place-items:center;padding:20px;line-height:1.7}
+.card{background:#fff;border-radius:24px;max-width:560px;width:100%;padding:36px;text-align:center}
+.ok{width:72px;height:72px;border-radius:50%;background:#14866D;color:#fff;font-size:40px;display:grid;place-items:center;margin:0 auto 12px}
+h1{font-family:Kanit,sans-serif;font-size:30px;margin:0 0 6px;color:#0E1733}
+.box{background:#F6F7FB;border-radius:14px;padding:14px 18px;margin:18px 0;text-align:left;font-size:16px}
+.box b{font-family:Kanit}
+ol{text-align:left;padding-left:22px;margin:0}
+.btn{display:inline-block;font-family:Kanit,sans-serif;font-weight:600;border-radius:999px;padding:12px 26px;text-decoration:none;margin:6px}
+.line{background:#06C755;color:#fff}.home{background:#EEF2FB;color:#0E1733}
+small{color:#5B6383}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="ok">✓</div>
+  <h1>ได้รับคำสั่งซื้อแล้ว</h1>
+  <p style="margin:0">ขอบคุณที่สนับสนุน e-book AI Easy ครับ</p>
+  <div class="box">
+    เลขที่คำสั่งซื้อ: <b id="oid">-</b><br>
+    จำนวน: <b id="cnt">-</b> เล่ม · ยอดชำระ: <b id="amt">-</b> บาท
+  </div>
+  <ol>
+    <li>ทีมงานตรวจสลิปกับบัญชีธนาคาร</li>
+    <li>ระบบส่งไฟล์ PDF ไปที่อีเมลของคุณ ภายใน 24 ชั่วโมง</li>
+    <li>ถ้าไม่พบอีเมล ให้ตรวจโฟลเดอร์สแปม / โปรโมชัน</li>
+  </ol>
+  <p><small>มีปัญหาหรือกรอกอีเมลผิด ทักเพจ "งานง่ายด้วย AI" พร้อมแจ้งเลขที่คำสั่งซื้อ</small></p>
+  <a class="btn line" id="lineBtn" href="#" target="_blank" rel="noopener">เพิ่มเพื่อน LINE รับข่าวเล่มใหม่</a>
+  <a class="btn home" href="index.html">กลับหน้าแรก</a>
+</div>
+<script>
+var q=new URLSearchParams(location.search), C=window.AIEASY;
+var oid=q.get('o')||'', v=Number(q.get('v')||0), n=Number(q.get('n')||0), ids=(q.get('ids')||'').split(',').filter(Boolean);
+document.getElementById('oid').textContent=oid||'-';
+document.getElementById('amt').textContent=v?v.toLocaleString('th-TH'):'-';
+document.getElementById('cnt').textContent=n||'-';
+if(C.LINE_URL) document.getElementById('lineBtn').href=C.LINE_URL; else document.getElementById('lineBtn').style.display='none';
+// ส่ง event Purchase ครั้งเดียวต่อเลขคำสั่งซื้อ (กันรีเฟรชแล้วนับซ้ำ)
+try{
+  var k='aieasy_tracked_'+oid;
+  if(oid && v && !localStorage.getItem(k)){
+    track('Purchase',{value:v,currency:'THB',content_ids:ids,content_type:'product',num_items:n,order_id:oid});
+    localStorage.setItem(k,'1');
+  }
+}catch(e){ if(oid&&v) track('Purchase',{value:v,currency:'THB',content_ids:ids,content_type:'product',num_items:n,order_id:oid}); }
+</script>
+</body>
+</html>
