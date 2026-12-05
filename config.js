@@ -15,7 +15,7 @@ window.AIEASY = {
 
   // ช่องทางติดต่อ (เว้นว่างได้ ถ้ายังไม่มี ปุ่มจะซ่อนเอง)
   FB_URL: 'https://www.facebook.com/aieasyinth/',
-  LINE_URL: '',   // เช่น https://lin.ee/xxxx
+  LINE_URL: 'https://line.me/R/ti/p/@988uxbbc',
 
   // Tracking (เว้นว่างไว้ก่อนได้ ใส่เมื่อสร้างแล้ว)
   META_PIXEL_ID: '',
