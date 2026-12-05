@@ -14,7 +14,7 @@ window.AIEASY = {
   PRICE_LIST: 99, // ราคาปกติต่อเล่ม (แสดงเป็นราคาขีดฆ่า)
 
   // ช่องทางติดต่อ (เว้นว่างได้ ถ้ายังไม่มี ปุ่มจะซ่อนเอง)
-  FB_URL: '',     // เช่น https://www.facebook.com/ชื่อเพจ
+  FB_URL: 'https://www.facebook.com/aieasyinth/',
   LINE_URL: '',   // เช่น https://lin.ee/xxxx
 
   // Tracking (เว้นว่างไว้ก่อนได้ ใส่เมื่อสร้างแล้ว)
