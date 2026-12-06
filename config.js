@@ -18,6 +18,6 @@ window.AIEASY = {
   LINE_URL: 'https://line.me/R/ti/p/@988uxbbc',
 
   // Tracking (เว้นว่างไว้ก่อนได้ ใส่เมื่อสร้างแล้ว)
-  META_PIXEL_ID: '',
-  GA4_ID: ''
+  META_PIXEL_ID: '1165085756230402',
+  GA4_ID: 'G-TWJWWWRB85'
 };
