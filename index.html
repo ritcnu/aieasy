@@ -170,6 +170,91 @@ footer a{color:#DDE5FF}
 .zoom{position:fixed;inset:0;z-index:120;background:#000d;display:none;align-items:center;justify-content:center;padding:10px;cursor:zoom-out}
 .zoom.open{display:flex}
 .zoom img{max-height:96vh;max-width:96vw;border-radius:6px}
+
+/* ===== ธีมสดใส ฟ้า-ทอง (ตามแบรนด์ AI Easy ใหม่) ===== */
+:root{--blue:#1565FF;--blue2:#0A4FD9;--sky:#EAF3FF;--gold:#FFC21A;--gold2:#FFAA00;--deep:#0A2A7A;--bg:#F4F8FF;--orange:#FF8A00;--orange2:#F07800}
+body{background:var(--bg)}
+a{color:var(--blue2)}
+.btn-primary{background:linear-gradient(180deg,#FFD84D,var(--gold2));color:#0A1F5C;box-shadow:0 6px 18px #ffaa0055}
+.btn-primary:hover{background:linear-gradient(180deg,#FFE27A,#FFB300);transform:translateY(-1px)}
+.btn-ghost{color:#fff;border-color:#ffffffaa;background:#ffffff1a}.btn-ghost:hover{background:#ffffff33}
+nav{background:rgba(255,255,255,.96);box-shadow:0 2px 14px #0a2a7a14}
+.logo{color:var(--deep)}.logo b{color:var(--gold2)}
+.logo small{color:#5B6B95;border-left-color:#C9D6F2}
+nav .links a{color:#1F2F5C}
+.hero{background:radial-gradient(1200px 500px at 80% 10%,#3FA2FF 0%,transparent 60%),linear-gradient(135deg,#0B4FE0 0%,#1977FF 55%,#26A6FF 100%)}
+.hero:before{background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px)}
+.hero h1{text-shadow:0 3px 16px #0a2a7a55}
+.hero h1 span{color:var(--gold)}
+.hero p.lead{color:#F1F6FF}
+.hero .facts div{background:#ffffff26;border-color:#ffffff66;backdrop-filter:blur(4px)}
+.hero .facts b{color:#FFE066}
+.hero .facts span{color:#fff}
+.fan:before{content:"";position:absolute;left:8%;right:4%;top:6%;bottom:2%;border-radius:50%;background:radial-gradient(closest-side,#ffffffcc,#9fd3ff66 55%,transparent 75%);filter:blur(6px)}
+.fan img{box-shadow:0 22px 50px #062a8a77,0 0 0 3px #ffffffcc}
+.eyebrow{color:var(--blue)}
+#books{background:linear-gradient(180deg,var(--bg),#E3EEFF)}
+.book{border-color:#D6E3FF;box-shadow:0 6px 18px #1565ff14}
+.book:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1565ff26}
+.book .cv{background:linear-gradient(160deg,#4DA3FF,#1565FF);padding:14px 14px 0}
+.book .cv img{border-radius:8px 8px 0 0;box-shadow:0 10px 22px #0a2a7a66}
+.book.sel{border-color:var(--gold2);box-shadow:0 10px 28px #ffaa0055}
+.book.sel .cv .chk{color:var(--blue2)}
+.btn-sel{background:#FFF4D6;color:#9A5B00}
+.book.sel .btn-sel{background:linear-gradient(180deg,#FFD84D,var(--gold2));color:#0A1F5C}
+.btn-prev{background:var(--sky);color:var(--blue2)}
+.pain{border-color:#DCE7FF;box-shadow:0 4px 14px #1565ff0f}
+.price-box{background:linear-gradient(135deg,#0B4FE0,#1E8BFF);box-shadow:0 18px 40px #1565ff40}
+.price-box p[style]{color:#E6EEFF!important}
+.tier{background:#ffffff1f;border-color:#ffffff59}
+.tier b{color:#FFE066}
+.tier s{color:#BFD3FF}
+.tier div{color:#F1F6FF}
+.tier.hot{background:#FFC21A26;border-color:var(--gold)}
+.avatar{background:linear-gradient(135deg,var(--blue),#4DB2FF)}
+.step:before{background:var(--blue)}
+#checkout{background:linear-gradient(180deg,#E3EEFF,var(--sky))}
+.panel{border-color:#D6E3FF;box-shadow:0 8px 24px #1565ff12}
+.panel h3 i{background:var(--blue)}
+.total b,.qr-meta b,.bar b{color:var(--blue2)}
+.qr-head{background:#113566}
+.faq summary:after{color:var(--blue)}
+footer{background:linear-gradient(135deg,#0A2A7A,#0B4FE0);color:#D5E2FF}
+footer a{color:#fff}
+.price-box .eyebrow{color:#FFE066}
+
+/* ===== ลวดลายและการไล่สี (นุ่ม ไม่ลายตา) ===== */
+.hero{padding-bottom:110px;background:
+  radial-gradient(520px 320px at 88% 18%,#7CC7FF99 0%,transparent 70%),
+  radial-gradient(460px 300px at 8% 92%,#0A3FB8cc 0%,transparent 70%),
+  radial-gradient(900px 380px at 50% -10%,#5FB4FF55 0%,transparent 70%),
+  linear-gradient(135deg,#0A47D6 0%,#1670FF 50%,#2AA9FF 100%)}
+.hero:before{background-image:radial-gradient(#ffffff2e 1.2px,transparent 1.3px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(115deg,#000 0%,transparent 45%,transparent 60%,#000 100%);mask-image:linear-gradient(115deg,#000 0%,transparent 45%,transparent 60%,#000 100%)}
+.hero:after{content:"";position:absolute;width:620px;height:620px;right:-140px;top:-160px;border-radius:50%;
+  border:1.5px solid #ffffff30;box-shadow:0 0 0 60px #ffffff08,0 0 0 130px #ffffff06;pointer-events:none}
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:80px;display:block}
+.fan img.robot{width:46%;left:-6%;top:auto;bottom:-24px;transform:none;z-index:5;border-radius:0;box-shadow:none;filter:drop-shadow(0 18px 24px #062a8a66)}
+@media(max-width:860px){.fan img.robot{width:40%;left:-2%;bottom:-10px}}
+body{background-color:var(--bg);background-image:radial-gradient(#1565ff12 1px,transparent 1.2px);background-size:26px 26px}
+section{position:relative}
+section:nth-of-type(odd):not(#checkout):not(#books){background:linear-gradient(180deg,#ffffff00,#E8F1FFcc 50%,#ffffff00)}
+#books{background:
+  radial-gradient(600px 300px at 0% 10%,#CFE3FF 0%,transparent 70%),
+  radial-gradient(600px 300px at 100% 90%,#FFF1C9 0%,transparent 70%),
+  linear-gradient(180deg,#F4F8FF,#E3EEFF)}
+#checkout{background:
+  radial-gradient(500px 260px at 100% 0%,#FFF1C9aa 0%,transparent 70%),
+  linear-gradient(180deg,#E3EEFF,#F4F8FF)}
+.sec-head h2{background:linear-gradient(90deg,#0A2A7A,#1565FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head h2:after{content:"";display:block;width:64px;height:4px;border-radius:4px;margin:14px auto 0;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.price-box{position:relative;overflow:hidden;background:
+  radial-gradient(420px 240px at 100% 0%,#7CC7FF88 0%,transparent 70%),
+  linear-gradient(135deg,#0B4FE0,#1E8BFF)}
+.price-box:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff26 1.2px,transparent 1.3px);background-size:20px 20px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 40%,#000);mask-image:linear-gradient(90deg,transparent 40%,#000);pointer-events:none}
+.price-box>*{position:relative}
+footer{position:relative;background:radial-gradient(500px 200px at 90% 0%,#2AA9FF55,transparent 70%),linear-gradient(135deg,#0A2A7A,#0B4FE0)}
 </style>
 </head>
 <body>
@@ -187,7 +272,7 @@ footer a{color:#DDE5FF}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="tag" style="background:var(--orange);color:var(--navy)">e-book ภาษาไทย · พาทำทีละขั้น</span>
+      <span class="tag" style="background:#FFC21A;color:#0A1F5C">e-book ภาษาไทย · พาทำทีละขั้น</span>
       <h1 style="margin-top:16px">ให้ AI ช่วย <span>ทำงานจริง</span><br>ไม่ใช่แค่ถาม–ตอบ</h1>
       <p class="lead">คู่มือชุด AI Easy 8 เล่ม 8 เรื่องงาน แต่ละเล่มมี 10 บทเรียนและ 10 Workshop ที่ทำตามได้ทันที เขียนโดยอาจารย์สาขาคอมพิวเตอร์ธุรกิจ อ่านเข้าใจง่ายแม้ไม่เคยเขียนโค้ด</p>
       <div class="cta">
@@ -205,8 +290,10 @@ footer a{color:#DDE5FF}
       <img src="img/b2-cover.webp" alt="">
       <img src="img/b1-cover.webp" alt="">
       <img src="img/b8-cover.webp" alt="">
+      <img class="robot" src="img/robot.webp" alt="">
     </div>
   </div>
+  <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,50 C240,95 480,5 720,40 C960,75 1200,20 1440,45 L1440,90 L0,90 Z" fill="#F4F8FF"/><path d="M0,58 C260,98 500,18 740,48 C980,78 1210,30 1440,52" fill="none" stroke="#FFC21A" stroke-width="2.5" opacity=".85"/></svg>
 </header>
 
 <section>
